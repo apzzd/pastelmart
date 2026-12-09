@@ -2,7 +2,7 @@
 
 **This game was vibecoded with Google Gemini.**
 
-I've always been a bit skeptical about vibecoded games, but after volunteering for a class with Oak Ridge Computer Science Girls about it I decided to give it a try. When I'm writing code for personal projects, I still prefer to do it myself. The process of writing it is just as important to me as having the finished project.
+I've always been a bit skeptical about vibecoding, but after volunteering for a class with Oak Ridge Computer Science Girls about it I decided to give it a try. When I'm writing code for personal projects, I still prefer to do it myself. The process of writing it is just as important to me as having the finished project.
 
 So, disclaimer - this project was not coded with love or care, and didn't take me very long. It also doesn't reflect my coding abilities, as I interaced minimally with the actual codebase itself.
 

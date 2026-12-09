@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pastel Mart — Cozy Supermarket Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       POLISHED HOMESCREEN OVERLAY
+       ===================================================================== -->
+  <section id="homescreen" class="homescreen visible" aria-label="Pastel Mart Welcome Screen">
+    <div class="home-backdrop-blobs" aria-hidden="true">
+      <div class="blob blob-sage"></div>
+      <div class="blob blob-rose"></div>
+      <div class="blob blob-lavender"></div>
+    </div>
+
+    <div class="home-card">
+      <div class="home-awning" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="home-header">
+        <div class="home-emblem">PM</div>
+        <div class="home-kicker">COZY NEIGHBORHOOD GROCER</div>
+        <h1 class="home-title">Pastel Mart</h1>
+        <p class="home-subtitle">
+          Curate artisanal shelves, stock quality goods, and grow a sleepy corner shop into a bustling snack emporium.
+        </p>
+      </div>
+
+      <!-- Showcase strip of procedural kawaii product art -->
+      <div class="home-showcase" id="home-art-showcase" aria-hidden="true"></div>
+
+      <!-- Dynamic Save Summary Pill (shown if cookie save exists) -->
+      <div class="home-save-banner" id="home-save-banner" style="display: none;">
+        <div class="save-banner-badge">Saved Shop Ready</div>
+        <div class="save-banner-stats" id="home-save-stats">
+          $120.00 · 1 Pack Unlocked · Neighborhood Corner Shop
+        </div>
+      </div>
+
+      <div class="home-actions">
+        <button type="button" class="btn btn-primary btn-hero" id="btn-home-continue" style="display: none;">
+          Continue Saved Shop
+        </button>
+        <button type="button" class="btn btn-primary btn-hero" id="btn-home-start">
+          Open Your Shop
+        </button>
+        <button type="button" class="btn btn-soft btn-hero-sub" id="btn-home-new" style="display: none;">
+          Start Brand New Shop
+        </button>
+      </div>
+
+      <div class="home-footer-note">
+        Progress saves automatically to browser cookies
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MAIN GAME SHELL
+       ===================================================================== -->
+  <div id="app" class="app-hidden">
+    <!-- Top HUD -->
+    <header>
+      <div class="brand">
+        <button type="button" class="brand-badge" id="btn-back-home" title="Return to Title Screen">PM</button>
+        <div>
+          <div class="brand-title">Pastel Mart</div>
+          <div class="brand-sub" id="store-tier-label">Neighborhood Corner Shop</div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill" id="money-pill" title="Available Funds">
+          <span class="stat-dot" style="background: var(--sage-dark);"></span>
+          <span id="hud-money">$120.00</span>
+        </div>
+        <div class="stat-pill" title="Lifetime Revenue">
+          <span class="stat-dot" style="background: var(--ochre);"></span>
+          <span id="hud-revenue">Earned: $0</span>
+        </div>
+        <div class="stat-pill" title="Active Shoppers">
+          <span class="stat-dot" style="background: var(--rose-dark);"></span>
+          <span id="hud-shoppers">0 Shoppers</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button type="button" class="icon-btn active" id="btn-audio" title="Toggle Procedural Music & SFX">
+          <span id="audio-icon">♪</span>
+          <span id="audio-label">Music On</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-save" title="Save Progress to Cookies">
+          <span>Save</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-home-menu" title="Title Screen">
+          <span>Home</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-reset" title="Reset Store">
+          <span>Reset</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main>
+      <!-- Tab 1: Interactive Canvas Floor Map -->
+      <div id="floor-view">
+        <canvas id="store-canvas"></canvas>
+
+        <div class="floor-overlay-top">
+          <div class="floating-toolbar">
+            <button type="button" class="tool-chip selected" data-tool="inspect" id="tool-inspect">Select / Restock</button>
+            <button type="button" class="tool-chip" data-tool="move" id="tool-move">Move Shelf</button>
+            <button type="button" class="tool-chip" data-tool="place" id="tool-place">+ Buy Shelf ($45)</button>
+            <button type="button" class="tool-chip accent-sage" id="btn-restock-all">Restock All Shelves</button>
+          </div>
+        </div>
+
+        <!-- Shelf Inspector Drawer -->
+        <div id="shelf-inspector">
+          <div class="inspector-header">
+            <span class="inspector-title" id="inspector-shelf-title">Display Shelf #1</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button type="button" class="btn btn-soft btn-sm" id="inspector-details-btn" title="Inspect Item Details">Details</button>
+              <button type="button" class="close-mini" id="inspector-close">✕</button>
+            </div>
+          </div>
+          <div class="inspector-stock-bar">
+            <span id="inspector-stock-text">Stock: 0 / 12</span>
+            <span id="inspector-warehouse-text">Backroom: 0</span>
+          </div>
+          <div class="product-picker-grid" id="inspector-products"></div>
+          <div class="inspector-actions">
+            <button type="button" class="btn btn-primary btn-sm" style="flex:1; padding: 9px 12px;" id="inspector-restock-btn">Fill Shelf</button>
+            <button type="button" class="btn btn-soft btn-sm" style="padding: 9px 12px;" id="inspector-remove-btn" title="Sell Shelf (+$20)">Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Grocery Packs & Wholesale Ordering -->
+      <div class="tab-panel" id="tab-stock">
+        <div class="section-heading">
+          <div>
+            <h2>Grocery Packs & Wholesale Pantry</h2>
+            <p>Click any item card to view stats, or order crates into your backroom.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft" id="btn-toggle-all-packs">Collapse All</button>
+            <button type="button" class="btn btn-primary" id="btn-order-all-low">Order Crates for All Unlocked (+12 ea)</button>
+          </div>
+        </div>
+        <div class="cards-grid" id="packs-grid"></div>
+      </div>
+
+      <!-- Tab 3: Store Upgrades & Floor Expansion -->
+      <div class="tab-panel" id="tab-upgrades">
+        <div class="section-heading">
+          <div>
+            <h2>Store Expansion & Boutique Upgrades</h2>
+            <p>Expand your tiled floor space, speed up checkout counters, and attract more customers.</p>
+          </div>
+        </div>
+        <div class="cards-grid" id="upgrades-grid"></div>
+      </div>
+    </main>
+
+    <!-- Bottom Navigation Dock -->
+    <nav class="bottom-dock">
+      <button type="button" class="nav-tab active" data-tab="floor">
+        <span>Floor Map</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="stock">
+        <span>Grocery Packs & Stock</span>
+        <span class="nav-badge" id="badge-new-packs" style="display:none;">New</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="upgrades">
+        <span>Store Upgrades</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast">Saved to cookies</div>
+
+  <!-- =====================================================================
+       ITEM DETAILS MODAL (KAWAII ART, STATS & FLAVOR TEXT)
+       ===================================================================== -->
+  <div id="item-modal-backdrop" class="modal-backdrop">
+    <div class="modal-box item-detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-item-name">
+      <div class="detail-top-bar">
+        <span class="pack-badge" id="detail-pack-badge">Bakery Basics</span>
+        <button type="button" class="close-mini" id="detail-close-btn">✕</button>
+      </div>
+
+      <div class="detail-art-stage" id="detail-art-stage">
+        <!-- High-res procedural kawaii SVG injected here -->
+      </div>
+
+      <div class="detail-heading">
+        <h3 id="detail-item-name">Hearth & Crumb (Country Loaf)</h3>
+        <div class="detail-origin" id="detail-item-origin">Small-Batch Artisanal Goods</div>
+      </div>
+
+      <p class="detail-flavor-text" id="detail-item-flavor">
+        "Baked at dawn in a stone deck oven with a crisp golden crust and cloud-soft crumb."
+      </p>
+
+      <div class="detail-stats-grid">
+        <div class="detail-stat-card">
+          <span class="detail-stat-label">Wholesale</span>
+          <span class="detail-stat-val" id="detail-stat-cost">$2.00</span>
+        </div>
+        <div class="detail-stat-card">
+          <span class="detail-stat-label">Shelf Price</span>
+          <span class="detail-stat-val" id="detail-stat-price">$5.00</span>
+        </div>
+        <div class="detail-stat-card">
+          <span class="detail-stat-label">Profit / Unit</span>
+          <span class="detail-stat-val accent" id="detail-stat-profit">+$3.00 (60%)</span>
+        </div>
+        <div class="detail-stat-card">
+          <span class="detail-stat-label">In Store + Back</span>
+          <span class="detail-stat-val" id="detail-stat-stock">0 units</span>
+        </div>
+        <div class="detail-stat-card">
+          <span class="detail-stat-label">Display Fixture</span>
+          <span class="detail-stat-val" id="detail-stat-fixture">Bakery Rack</span>
+        </div>
+        <div class="detail-stat-card">
+          <span class="detail-stat-label">Units Sold</span>
+          <span class="detail-stat-val" id="detail-stat-sold">0 sold</span>
+        </div>
+      </div>
+
+      <div class="detail-actions" id="detail-actions">
+        <button type="button" class="btn btn-primary" style="flex:1;" id="detail-order-btn">Order Crate +12 ($24)</button>
+        <button type="button" class="btn btn-soft" id="detail-done-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       RESET CONFIRMATION MODAL
+       ===================================================================== -->
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="font-size: 16px;" id="confirm-modal-title">Reset Pastel Mart?</h3>
+      <p style="font-size: 13px; color: var(--ink-soft); line-height: 1.45;" id="confirm-modal-desc">
+        This will clear your saved cookie data and start a fresh corner shop with $120.00.
+      </p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-soft" id="modal-cancel">Cancel</button>
+        <button type="button" class="btn btn-rose" id="modal-confirm">Reset Store</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="catalog.js"></script>
+  <script src="art.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

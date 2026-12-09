@@ -122,12 +122,12 @@ window.CozyAudioEngine = (() => {
       const month = now.getMonth() + 1; // 1..12
       const day = now.getDate();
 
-      // Halloween window: Oct 1 - Nov 31
-      if ((month === 10 && day >= 1) || (month === 10 && day <= 31)) { 
+      // Halloween window: October
+      if (month === 10) { 
         return 'halloween';
       }
-      // Winter Holidays / Christmas window: Dec 1 - 31
-      if ((month === 12 && day >= 1) || (month === 12 && day <= 31)) {
+      // Winter Holidays / Christmas window: December
+      if (month === 12) {
         return 'christmas';
       }
       return 'default';

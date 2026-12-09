@@ -12,6 +12,6 @@ If you want to create a prototype for a game or project you have fast, vibecodin
 
 **What didn't?**
 
-From my (limited) experience with Google Gemini, I've found that when left entirely to its own devices, it writes spaghetti code, sometimes with errors. It's much better at creating working prototypes that look pretty than actual working, finished products. Throughout the process I had to keep reminding the agent what the structure of the code looked like, and it would frequently slip up and use the wrong variable names or types, which turned into hours of debugging.
+From my (limited) experience with Google Gemini, I've found that when left entirely to its own devices, it writes spaghetti code, sometimes with errors. It's much better at creating prototypes that look pretty than actual working, finished products. Throughout the process I had to keep reminding the agent what the structure of the code looked like, and it would frequently slip up and use the wrong variable names or types, which turned into hours of debugging.
 
 Anyways, enjoy. I'm pretty impressed with how this game turned out, even if the code isn't elegant and the mechanics aren't perfect.

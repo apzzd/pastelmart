@@ -8,7 +8,7 @@ So, disclaimer - this project was not coded with love or care, and didn't take m
 
 **What worked?**
 
-If you want to create a prototype for a game or project you have fast, vibecoding helps with that a lot. Moving forward, I might use AI again to put an idea through a screening process and find out if it's really worth my time to do well. It's also surprisingly good at creating pretty CSS and graphics (the most nerve-wracking part of making a game, IMO). 
+If you want to create a prototype for a game or project fast, vibecoding helps with that a lot. Moving forward, I might use AI again to put an idea through a screening process and find out if it's really worth my time to do well. It's also surprisingly good at creating pretty CSS and graphics (the most nerve-wracking part of making a game, IMO). 
 
 **What didn't?**
 

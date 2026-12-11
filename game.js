@@ -135,7 +135,7 @@
     const defaultSpread = Math.max(0.5, defaultPrice - wholesale);
     const currentSpread = shelfPrice - wholesale;
     const excessRatio = (currentSpread - defaultSpread) / defaultSpread;
-    return Math.min(0.92, Math.max(0, 1 - Math.exp(-excessRatio * 0.95)));
+    return Math.min(1.00, Math.max(0, 1 - Math.exp(-excessRatio * 0.95)));
   }
 
   function getCookieMap() {
